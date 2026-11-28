@@ -9,7 +9,8 @@ The sales manager needs a report showing orders whose amounts exceed their regio
 
 Your task is to write a query using a correlated subquery.*/
 --Subquery--
-SELECT 
+
+/*SELECT 
 o.OrderID,
 c.FirstName + ' ' + c.LastName AS Customer_Name,
 c.Province AS Region,
@@ -25,7 +26,7 @@ WHERE o.OrderStatus = 'Completed' AND
 o.OrderTotal > ( SELECT AVG(o2.OrderTotal) FROM Sales.Orders o2 INNER JOIN Sales.Customers c2 ON o2.CustomerID = c2.CustomerID
 WHERE c.Province = c2.Province AND o2.OrderStatus = 'Completed')
 
-ORDER BY c.Province, o.OrderID;
+ORDER BY c.Province, o.OrderID; */
 
 --Using CTE--
 WITH RegionalOrders AS (
