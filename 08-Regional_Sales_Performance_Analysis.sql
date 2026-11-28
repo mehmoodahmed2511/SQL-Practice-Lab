@@ -13,13 +13,21 @@ SELECT
 o.OrderID,
 c.FirstName + ' ' + c.LastName AS Customer_Name,
 c.Province AS Region,
-AVG(o.OrderTotal) AS Regional_Average,
+
+(SELECT AVG(o2.OrderTotal) FROM Sales.Orders o2 INNER JOIN Sales.Customers c2 ON o2.CustomerID = c2.CustomerID 
+WHERE c2.Province = c.Province AND o2.OrderStatus = 'Completed') AS Regional_Average,
+
 o.OrderTotal AS OrderAmount
 FROM Sales.Customers c 
 INNER JOIN Sales.Orders o ON c.CustomerID = o.CustomerID 
-WHERE o.OrderStatus = 'Completed'
-GROUP BY o.OrderID, c.FirstName + ' ' + c.LastName, c.Province, o.OrderTotal
-HAVING o.OrderTotal > (SELECT AVG(o2.OrderTotal) FROM Sales.Orders o2);
+WHERE o.OrderStatus = 'Completed' AND
+
+o.OrderTotal > ( SELECT AVG(o2.OrderTotal) FROM Sales.Orders o2 INNER JOIN Sales.Customers c2 ON o2.CustomerID = c2.CustomerID
+WHERE c.Province = c2.Province AND o2.OrderStatus = 'Completed'
+GROUP BY c.FirstName + ' ' + c.LastName, c.Province, o.OrderTotal)
+
+ORDER BY c.Province, o.OrderID;
+
 
 --Using CTE--
 WITH HighValueCustomers AS (
