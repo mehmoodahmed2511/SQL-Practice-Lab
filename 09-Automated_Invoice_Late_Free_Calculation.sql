@@ -13,3 +13,47 @@ ALTER TABLE dbo.SQLChallenge05_Invoices
 ADD
     DueDate DATE NULL,
     PaymentDate DATE NULL;
+
+
+UPDATE dbo.SQLChallenge05_Invoices
+SET
+    DueDate = '2026-01-10',
+    PaymentDate = '2026-01-10'
+WHERE InvoiceID = 5001;
+
+UPDATE dbo.SQLChallenge05_Invoices
+SET
+    DueDate = '2026-01-10',
+    PaymentDate = '2026-01-20'
+WHERE InvoiceID = 5002;
+
+UPDATE dbo.SQLChallenge05_Invoices
+SET
+    DueDate = '2026-01-10',
+    PaymentDate = '2026-01-25'
+WHERE InvoiceID = 5003;
+
+UPDATE dbo.SQLChallenge05_Invoices
+SET
+    DueDate = '2026-01-10',
+    PaymentDate = '2026-01-26'
+WHERE InvoiceID = 5004;
+
+UPDATE dbo.SQLChallenge05_Invoices
+SET
+    DueDate = '2026-02-01',
+    PaymentDate = NULL
+WHERE InvoiceID = 5005;
+
+UPDATE dbo.SQLChallenge05_Invoices
+SET
+    DueDate = '2026-02-15',
+    PaymentDate = NULL
+WHERE InvoiceID = 5006;
+
+UPDATE dbo.SQLChallenge05_Invoices
+SET
+    DueDate = '2026-01-10',
+    PaymentDate = '2026-01-05'
+WHERE InvoiceID = 5007;
+
