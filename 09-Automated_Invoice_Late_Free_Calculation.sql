@@ -57,29 +57,3 @@ SET
     PaymentDate = '2026-01-05'
 WHERE InvoiceID = 5007;
 
-SELECT *
-FROM dbo.SQLChallenge05_Invoices
-ORDER BY InvoiceID;
-
-
--- Correct Invoice 5002
-UPDATE dbo.SQLChallenge05_Invoices
-SET InvoiceStatus = 'Paid'
-WHERE InvoiceID = 5002;
-
-
--- Correct Invoice 5006
-UPDATE dbo.SQLChallenge05_Invoices
-SET InvoiceStatus = 'Overdue'
-WHERE InvoiceID = 5006;
-
-
--- Correct Invoice 5007
-UPDATE dbo.SQLChallenge05_Invoices
-SET
-    DueDate = '2026-02-15',
-    InvoiceStatus = 'Overdue'
-WHERE InvoiceID = 5007;
-
-
-
