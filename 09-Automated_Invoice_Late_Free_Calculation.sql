@@ -68,7 +68,7 @@ SET InvoiceStatus = 'Paid'
 WHERE InvoiceID = 5002;
 
 
--- Correct Invoice 5006
+-- Correct Invoice 5006--
 UPDATE dbo.SQLChallenge05_Invoices
 SET InvoiceStatus = 'Overdue'
 WHERE InvoiceID = 5006;
